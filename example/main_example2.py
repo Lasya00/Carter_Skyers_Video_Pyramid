@@ -3,6 +3,11 @@ import os
 import config
 import video
 
+import my_video_player
+from my_video_player import VideoPlayer
+from PyQt5 import QtWidgets
+import sys
+
 
 def main():
     '''
@@ -40,7 +45,14 @@ def main():
 
     # play video
     print(f'playing {result_video_with_audio}')
-    video.play(result_video_with_audio)
+    #video.play(result_video_with_audio)
+
+
+    app = QtWidgets.QApplication(sys.argv)
+    player = VideoPlayer(result_video_with_audio)
+    player.show()
+    player.play()  # 🔥 starts playing automatically
+    sys.exit(app.exec_())
 
 
 main()

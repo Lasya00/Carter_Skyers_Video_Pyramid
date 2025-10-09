@@ -9,7 +9,7 @@
 
 
 from config import logger
-
+import re
 
 color_requests = []
 
@@ -32,7 +32,7 @@ def dump_color_requests():
 
 def handle_print(pyramid):
     print()
-    print('print a pyramid')
+    #print('print a pyramid')
 
     #for clr in colors:
     #    print clr{'level'}
@@ -96,7 +96,13 @@ def handle_color(pyramid):
 
     max_rows = (2 ** level) - 1
     print('Enter row,col from (0,0) to (' + str(max_rows) + ',' + str(max_rows) + '): ',end='')
+
     cmd = input()
+    while(not(re.fullmatch(r'\s*-?\d+\s*,\s*-?\d+\s*', cmd))):
+        logger.error('ERROR: invalid row/col entered.')
+        print('Enter row,col from (0,0) to (' + str(max_rows) + ',' + str(max_rows) + '): ',end='')
+        cmd = input()
+    
     row, col = map(int, cmd.split(','))
     while not (row >= 0 and row <= max_rows and col >= 0 and col <= max_rows):
         logger.error('ERROR: invalid row/col entered.')
@@ -107,6 +113,12 @@ def handle_color(pyramid):
 
     print('Enter a r,g,b color tint (0-255,0-255,0-255)' ,end='')
     cmd = input()
+
+    while(not(re.fullmatch(r'\s*\d+\s*,\s*\d+\s*,\s*\d+\s*', cmd))):
+        logger.error('ERROR: invalid numbers/format entered.')
+        print('Enter a r,g,b color tint (0-255,0-255,0-255)' ,end='')
+        cmd = input()
+
     r, g, b = map(int, cmd.split(','))
     while not (r >= 0 and r <= 255 and g >= 0 and g <= 255 and b >= 0 and b <= 255):
         logger.error('ERROR: invalid tint levels entered.')

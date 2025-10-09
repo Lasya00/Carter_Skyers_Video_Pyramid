@@ -10,6 +10,13 @@
 
 from config import logger
 import re
+import video
+import config
+
+import my_video_player
+from my_video_player import VideoPlayer
+from PyQt5 import QtWidgets
+import sys
 
 color_requests = []
 
@@ -129,9 +136,116 @@ def handle_color(pyramid):
     color_requests.append({'level': level, 'row': row, 'col': col, 'r': r, 'g': g, 'b': b})
     #dump_color_requests()
 
+
+def get_file_name(level, row, col):
+    if(level == 0):
+        return config.PROJECT_DIR + \
+        '/video/pyramid/level_000/x_000_y_000_width_640_height_360.mp4'
+    else:
+        div = 2 ** level
+        x = (640//div) * row
+        y = (360//div) * col
+
+        if (x < 100):
+            xstr = '0' + str(x)
+        else:
+            xstr = str(x)
+
+        if (y < 100):
+            ystr = '0' + str(y)
+        else:
+            ystr = str(y)
+
+        if (x == 0):
+            xstr = '000'
+        if (y == 0):
+            ystr = '000'
+
+        width = (640//div) * 1
+        height = (360//div) * 1
+        
+        if (width < 100):
+            width_str = '0' + str(width)
+        else:
+            width_str = str(width)
+
+        if (height < 100):
+            height_str = '0' + str(height)
+        else:
+            height_str = str(height)
+
+        print("xstr: " + xstr)
+        print("ystr: " + ystr)
+        print("width_str: " + width_str)
+        print("height_str: " + height_str)
+        
+        filename = config.PROJECT_DIR + '/video/pyramid/level_00' + str(level) + '/x_'+xstr + '_y_' + ystr + '_width_'+ width_str + '_height_' + height_str + '.mp4'
+        print(filename)
+        return filename
+
+
 def handle_execute(pyramid):
     print()
     print('executing the pyramid')
+
+    tints0 = []
+    tints1 = []
+    tints2 = []
+    tints3 = []
+
+    # generate tints
+    for creq in color_requests:
+        level = creq['level']
+        row = creq['row']
+        col = creq['col']
+
+        name = "level" + str(level) + str(row) + str(col)
+        file = get_file_name(level,row,col)
+        print("lasya filename: " + file)
+        tint = video.color_tint(name, file, creq['r'], creq['g'], creq['b'])
+        
+        if level == 0:
+            tints0.append(tint)
+        elif level == 1:
+            tints1.append(tint)
+        elif level == 2:
+            tints2.append(tint)
+        elif level == 3:
+            tints3.append(tint)
+
+    #layover
+    if len(tints0) != 0:
+        file = tints0[0];
+    else:
+        file = config.PROJECT_DIR + '/video/pyramid/level_000/x_000_y_000_width_640_height_360.mp4'
+
+    #FIXME: how to get x, y?
+    div = 2 ** level
+    x = (640/div) * row
+    y = (360/div) * col
+
+    for tint in (tints1):
+        name= 'l1over'
+        file = video.over(name, tint, file, x, y)
+
+    for tint in (tints2):
+        name= 'l2over'
+        file = video.over(name, tint, file, x, y)
+
+    for tint in (tints3):
+        name= 'l3over'
+        file = video.over(name, tint, file, x, y)
+
+    name = 'result'
+    result_video_with_audio = video.audio(name, file,
+                                          config.SOURCE_AUDIO_FILE_PATH)
+    
+    app = QtWidgets.QApplication(sys.argv)
+    player = VideoPlayer(result_video_with_audio)
+    player.show()
+    player.play()  # 🔥 starts playing automatically
+    sys.exit(app.exec_())
+
     print()
 
 

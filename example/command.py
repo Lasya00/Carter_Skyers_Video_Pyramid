@@ -174,13 +174,8 @@ def get_file_name(level, row, col):
         else:
             height_str = str(height)
 
-        print("xstr: " + xstr)
-        print("ystr: " + ystr)
-        print("width_str: " + width_str)
-        print("height_str: " + height_str)
-        
         filename = config.PROJECT_DIR + '/video/pyramid/level_00' + str(level) + '/x_'+xstr + '_y_' + ystr + '_width_'+ width_str + '_height_' + height_str + '.mp4'
-        print(filename)
+        #print(filename)
         return filename
 
 
@@ -201,40 +196,47 @@ def handle_execute(pyramid):
 
         name = "level" + str(level) + str(row) + str(col)
         file = get_file_name(level,row,col)
-        print("lasya filename: " + file)
+        #print("lasya filename: " + file)
+
+        #FIXME: how to get x, y?
+        div = 2 ** level
+        x = (640/div) * row
+        y = (360/div) * col
+
         tint = video.color_tint(name, file, creq['r'], creq['g'], creq['b'])
         
         if level == 0:
-            tints0.append(tint)
+            tints0.append({'tint':tint, 'x': x, 'y':y})
         elif level == 1:
-            tints1.append(tint)
+            tints1.append({'tint':tint, 'x': x, 'y':y})
         elif level == 2:
-            tints2.append(tint)
+            tints2.append({'tint':tint, 'x': x, 'y':y})
         elif level == 3:
-            tints3.append(tint)
+            tints3.append({'tint':tint, 'x': x, 'y':y})
 
     #layover
     if len(tints0) != 0:
-        file = tints0[0];
+        tnt = tints0[0];
+        file = tnt['tint']
     else:
         file = config.PROJECT_DIR + '/video/pyramid/level_000/x_000_y_000_width_640_height_360.mp4'
 
-    #FIXME: how to get x, y?
-    div = 2 ** level
-    x = (640/div) * row
-    y = (360/div) * col
+
 
     for tint in (tints1):
         name= 'l1over'
-        file = video.over(name, tint, file, x, y)
+        file = video.over(name, tint['tint'], file, tint['x'], tint['y'])
 
     for tint in (tints2):
         name= 'l2over'
-        file = video.over(name, tint, file, x, y)
+        #file = video.over(name, tint, file, x, y)
+        file = video.over(name, tint['tint'], file, tint['x'], tint['y'])
+
 
     for tint in (tints3):
         name= 'l3over'
-        file = video.over(name, tint, file, x, y)
+        #file = video.over(name, tint, file, x, y)
+        file = video.over(name, tint['tint'], file, tint['x'], tint['y'])
 
     name = 'result'
     result_video_with_audio = video.audio(name, file,

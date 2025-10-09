@@ -13,6 +13,19 @@ from config import logger
 
 color_requests = []
 
+def is_colored(level, row, col):
+    for rec in color_requests:
+        if ((level == rec['level']) and (row == rec['row']) and (col == rec['col'])):
+            return True
+    return False
+
+def is_colors_found(level):
+    for rec in color_requests:
+        if ((level == rec['level'])):
+            return True
+    return False
+
+
 def dump_color_requests():
     for rec in color_requests:
         print(f'Level:', rec['level'],  'row:',rec['row'],  'col:',rec['col'],  'r:',rec['r'],  'g:',rec['g'],  'b:',rec['b'])
@@ -20,7 +33,49 @@ def dump_color_requests():
 def handle_print(pyramid):
     print()
     print('print a pyramid')
-    print()
+
+    #for clr in colors:
+    #    print clr{'level'}
+
+    for level in range(0,4):
+        print()
+        print("-------------- Level " + str(level) + " Video Squares ----------")
+        num_rows = 2 ** level
+        num_cols = num_rows
+
+        #Print matrix
+        print("Row/Col\t\t", end='')
+        for row in range(0,num_rows):
+            print(str(row) + '\t', end='')
+        print()
+
+        for row in range(0,num_rows):
+            print("       \t", end='')
+            print(str(row) + '\t', end='')
+            for col in range(0,num_cols):
+                if (is_colored(level, row, col)):
+                    print('C\t', end='')
+                else:
+                    print('v\t', end='')
+            print()
+
+        print()
+        print("v = video square, C = Color tinted video square")
+
+        print()
+        print("-------------- Level " + str(level) + " Color Summary ----------")
+        if (is_colors_found(level)):
+            print("Row\tCol\t(r,g,b)")
+            print('---\t---\t-------')
+        else:
+            print("No color tints")
+
+        for color in (color_requests):
+            if (color['level'] == level):
+                print(str(color['row']) + '\t' + str(color['col']) + '\t' + '(' +  str(color['r']) + "," + str(color['g']) + ',' + str(color['b']) + ')')
+
+        print("-" * 48)
+        print()
 
 def is_number(input_string):
     try:

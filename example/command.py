@@ -13,6 +13,10 @@ from config import logger
 
 color_requests = []
 
+def dump_color_requests():
+    for rec in color_requests:
+        print(f'Level:', rec['level'],  'row:',rec['row'],  'col:',rec['col'],  'r:',rec['r'],  'g:',rec['g'],  'b:',rec['b'])
+
 def handle_print(pyramid):
     print()
     print('print a pyramid')
@@ -26,7 +30,6 @@ def is_number(input_string):
         return False
 
 def handle_color(pyramid):
-    level, row ,col, r, g, b = 0, 0, 0, 0, 0, 0
 
     print('Enter a level from 0-3: ', end='')
     cmd = input()
@@ -45,8 +48,19 @@ def handle_color(pyramid):
         print('Enter row,col from (0,0) to (', max_rows,',',max_rows,'): ',end='')
         cmd = input()
         row, col = map(int, cmd.split(',')) 
-    print(row, col)
 
+
+    print('Enter a r,g,b color tint (0-255,0-255,0-255)' ,end='')
+    cmd = input()
+    r, g, b = map(int, cmd.split(','))
+    while not (r >= 0 and r <= 255 and g >= 0 and g <= 255 and b >= 0 and b <= 255):
+        logger.error('ERROR: invalid tint levels entered.')
+        print('Enter a r,g,b color tint (0-255,0-255,0-255)' ,end='')
+        cmd = input()
+        r, g, b = map(int, cmd.split(','))
+
+    color_requests.append({'level': level, 'row': row, 'col': col, 'r': r, 'g': g, 'b': b})
+    #dump_color_requests()
 
 def handle_execute(pyramid):
     print()

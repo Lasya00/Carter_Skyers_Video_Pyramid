@@ -17,7 +17,11 @@ MENU_CHOICE = {
 
 
 def print_banner():
+    print("-" * 30)
+    print("Carter Skyers Video Squares")
+    print("-" * 30)
     print()
+
 
 
 def print_menu():

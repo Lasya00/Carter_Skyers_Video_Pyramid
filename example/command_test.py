@@ -129,6 +129,15 @@ def test_handle_print():
     command.handle_print(PYRAMID)
     assert True
 
+def test_handle_execute():
+    command.handle_execute(PYRAMID)
+    assert True
+
+def test_handle_color(monkeypatch):
+    inputs = iter(['2', '1,2', '255,0,0'])
+    monkeypatch.setattr('builtins.input', lambda: next(inputs))
+    command.handle_color(PYRAMID)
+    assert True
 
 def test_handle():
     command.handle(PYRAMID, 'p')

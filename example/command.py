@@ -245,8 +245,9 @@ def handle_execute(pyramid):
     app = QtWidgets.QApplication(sys.argv)
     player = VideoPlayer(result_video_with_audio)
     player.show()
-    player.play()  # 🔥 starts playing automatically
+    player.play()
     sys.exit(app.exec_())
+    #app.exec_()
 
     print()
 

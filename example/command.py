@@ -246,8 +246,8 @@ def handle_execute(pyramid):
     player = VideoPlayer(result_video_with_audio)
     player.show()
     player.play()
-    sys.exit(app.exec_())
-    #app.exec_()
+    #sys.exit(app.exec_())
+    app.exec_()
 
     print()
 
